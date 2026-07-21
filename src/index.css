@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #EDEFEA;
+  color: #1E2A26;
+  font-family: 'IBM Plex Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #C1613F;
+  color: #EDEFEA;
+}
+
+/* Custom scrollbar - quiet, not decorative */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #B9C4BC;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid #2F6E62;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin paper-grain texture, very subtle */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(30,42,38,0.035) 1px, transparent 0);
+  background-size: 14px 14px;
+}
+
+.tick-line {
+  background-image: repeating-linear-gradient(
+    to right,
+    #B9C4BC 0,
+    #B9C4BC 1px,
+    transparent 1px,
+    transparent 8px
+  );
+  height: 1px;
+}
